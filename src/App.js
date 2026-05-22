@@ -1,24 +1,28 @@
-import logo from './logo.svg';
+import {getEsemenyek,getKategoriak,modositEsemeny,torolEsemeny } from "./services/api.js";
 import './App.css';
+import Kategoria from "./components/Kategoria.js";
+import {useEffect,useState } from react;
 
 function App() {
+  const [esemenyek,setEsemenyek]=useState([]);
+
+  function betoltLista(){
+    getEsemenyek.then((data=>{
+      setEsemenyek(data);
+    }));
+  }
+  useEffect(()=>{
+    betoltLista();
+  },[]);
+
+  createEsemenyek(adat).then(()=>{
+    betoltLista();
+  });
+{kivalaszt }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Kategoria getKategoriak={getKategoriak} />,
+    <KartyaEsemeny modositEsemeny={modositEsemeny} torolEsemeny={torolEsemeny} kivalaszt={kivalaszt}/>
   );
 }
 
